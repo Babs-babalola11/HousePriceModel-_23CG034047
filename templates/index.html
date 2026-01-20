@@ -1,0 +1,25 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>House Price Prediction</h1>
+    <form method="POST">
+        <!-- Replace these input fields with your dataset features -->
+        <input type="number" name="LotArea" placeholder="Lot Area (sq ft)" required><br>
+        <input type="number" name="OverallQual" placeholder="Overall Quality (1-10)" required><br>
+        <input type="number" name="YearBuilt" placeholder="Year Built" required><br>
+        <input type="number" name="TotalBsmtSF" placeholder="Total Basement Area" required><br>
+        <input type="number" name="GrLivArea" placeholder="Above Ground Living Area" required><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <div class="prediction">{{ prediction_text }}</div>
+    {% endif %}
+</body>
+</html>
